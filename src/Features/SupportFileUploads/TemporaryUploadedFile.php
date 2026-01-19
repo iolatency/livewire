@@ -180,9 +180,7 @@ class TemporaryUploadedFile extends UploadedFile
 
         $newPath = trim($path.'/'.$name, '/');
 
-        Storage::disk($disk)->put(
-            $newPath, $this->storage->readStream($this->path), $options
-        );
+        Storage::disk($disk)->move($this->path, $newPath);
 
         return $newPath;
     }
